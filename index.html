@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09090b"><meta name="description" content="TODESARMY Life System">
+<link rel="manifest" href="./manifest.webmanifest"><title>TODESARMY LIFE SYSTEM</title>
+<style>
+:root{color-scheme:dark;--bg:#09090b;--panel:#151518;--panel2:#202025;--red:#e43b43;--muted:#a1a1aa;--line:#303037}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:82px}
+header{padding:24px 20px 18px;background:linear-gradient(145deg,#1b1b20,#09090b);border-bottom:1px solid var(--line)}
+.brand{font-size:12px;letter-spacing:4px;color:var(--red);font-weight:900}.top{display:flex;justify-content:space-between;align-items:center;margin-top:8px}h1{font-size:25px;margin:0;font-weight:850}.level{font-size:12px;border:1px solid #48484f;border-radius:20px;padding:7px 10px}
+main{max-width:680px;margin:auto;padding:17px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:13px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.muted,.note{color:var(--muted)}.big{font-size:39px;font-weight:850;letter-spacing:-1px}.red{color:var(--red)}.meter{height:9px;background:#303036;border-radius:20px;overflow:hidden;margin:13px 0}.meter span{display:block;height:100%;background:var(--red);width:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:var(--panel2);padding:13px 10px;border-radius:13px}.stat b{display:block;font-size:21px}.stat small{color:var(--muted);font-size:11px}
+h2{font-size:18px;margin:8px 0 12px}.mission{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.mission:last-child{border:0}.mission input{accent-color:var(--red);width:19px;height:19px}.mission label{flex:1}.mission.done label{text-decoration:line-through;color:var(--muted)}
+button{border:0;border-radius:12px;background:var(--red);color:white;padding:12px 15px;font-weight:750;font-size:14px}button.secondary{background:#29292f;border:1px solid #414149}input[type=number],input[type=text],textarea{background:#0d0d10;border:1px solid #393940;color:white;padding:12px;border-radius:10px;width:100%;font:inherit}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#111114;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:5}.nav button{background:transparent;color:var(--muted);padding:7px 4px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;flex:1}.nav button.active{color:var(--red)}.nav strong{font-size:19px}
+.view{display:none}.view.active{display:block}.note{font-size:12px;line-height:1.5}.pill{border:1px solid #48484f;border-radius:30px;padding:5px 9px;font-size:11px}
+</style></head>
+<body>
+<header><div class="brand">TODESARMY</div><div class="top"><div><h1 id="pageTitle">Command Dashboard</h1><div class="muted" style="font-size:12px;margin-top:4px">LIFE SYSTEM · BUILD 0.1</div></div><div class="level">LEVEL <span id="level">1</span></div></div></header>
+<main>
+<section class="view active" id="dashboard">
+<div class="card"><div class="row"><b>Adaptive Step Goal</b><span class="pill">TODAY</span></div><div class="row" style="align-items:end;margin-top:15px"><div><div class="big" id="stepsDisplay">0</div><div class="muted">von <span id="goalDisplay">7.000</span> Schritten</div></div><div class="red" id="percent">0%</div></div><div class="meter"><span id="stepBar"></span></div><div class="row"><span class="muted" id="remaining">7.000 Schritte verbleibend</span><button class="secondary" onclick="showView('steps')">Eintragen</button></div></div>
+<div class="stats"><div class="stat"><b class="red" id="points">0</b><small>TA POINTS</small></div><div class="stat"><b id="missionsCount">0/3</b><small>MISSIONS</small></div><div class="stat"><b>—</b><small>STREAK*</small></div></div>
+<div class="card"><div class="row"><h2>Daily Missions</h2><span class="red">+ TA</span></div>
+<div class="mission"><input type="checkbox" id="m1" onchange="mission(1)"><label for="m1">Tagesziel erreichen<div class="note">Bewegung · +100 TA</div></label></div>
+<div class="mission"><input type="checkbox" id="m2" onchange="mission(2)"><label for="m2">10 Minuten Bewegung<div class="note">Fitness · +40 TA</div></label></div>
+<div class="mission"><input type="checkbox" id="m3" onchange="mission(3)"><label for="m3">Tagesplanung erledigen<div class="note">Disziplin · +30 TA</div></label></div></div>
+<p class="note">*Streaks und adaptive Ziele sind noch nicht aktiv. Deine Eingaben werden zunächst lokal auf diesem Gerät gespeichert. Dies ist ein früher Prototyp.</p>
+</section>
+<section class="view" id="steps"><div class="card"><h2>Schritte erfassen</h2><p class="muted">Trage deinen aktuellen Schrittstand manuell ein.</p><input id="stepInput" type="number" min="0" inputmode="numeric" placeholder="z. B. 6840"><div style="height:10px"></div><button onclick="saveSteps()">Schritte speichern</button></div><div class="card"><h2>Tagesziel</h2><p class="muted">Startziel: 7.000 Schritte. Automatische Anpassung und Health-Connect-Synchronisierung folgen später.</p></div></section>
+<section class="view" id="fitness"><div class="card"><h2>Training protocol</h2><div class="mission"><input type="checkbox"><label>Liegestütze · 3 Sätze</label></div><div class="mission"><input type="checkbox"><label>Kniebeugen · 3 Sätze</label></div><div class="mission"><input type="checkbox"><label>Plank · 3 Durchgänge</label></div><p class="note">Trainingsprotokoll und individuelle Pläne folgen in einem späteren Build.</p></div></section>
+<section class="view" id="mindset"><div class="card"><h2>Dein Leitsatz</h2><p style="font-size:21px;font-weight:800">Disziplin vor Motivation.</p><p class="muted">Kleine Schritte. Klare Entscheidungen. Jeden Tag ein Stück stärker.</p></div><div class="card"><h2>Heute reflektieren</h2><textarea rows="4" id="reflection" placeholder="Was hast du heute geschafft?"></textarea><div style="height:10px"></div><button onclick="saveReflection()">Reflexion speichern</button></div></section>
+<section class="view" id="planner"><div class="card"><h2>Deine Aufgaben</h2><input id="taskInput" type="text" placeholder="Neue Aufgabe eingeben"><div style="height:10px"></div><button onclick="addTask()">Aufgabe hinzufügen</button><div id="tasks"></div></div></section>
+</main>
+<nav class="nav"><button class="active" data-view="dashboard" onclick="showView('dashboard')"><strong>⌂</strong>Dashboard</button><button data-view="steps" onclick="showView('steps')"><strong>↟</strong>Steps</button><button data-view="fitness" onclick="showView('fitness')"><strong>♡</strong>Fitness</button><button data-view="mindset" onclick="showView('mindset')"><strong>⬡</strong>Mindset</button><button data-view="planner" onclick="showView('planner')"><strong>▣</strong>Planner</button></nav>
+<script>
+const KEY='ta-life-v01';let state={steps:0,goal:7000,points:0,missions:[false,false,false],tasks:[],reflection:''};try{state={...state,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+function persist(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function showView(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===id));document.getElementById('pageTitle').textContent=({dashboard:'Command Dashboard',steps:'Steps',fitness:'Fitness',mindset:'Mindset',planner:'Planner'})[id]}
+function saveSteps(){let n=Number(document.getElementById('stepInput').value);if(!Number.isFinite(n)||n<0)return alert('Bitte gültige Schrittzahl eingeben.');state.steps=Math.floor(n);persist();showView('dashboard')}
+function mission(i){let j=i-1,r=[100,40,30][j];state.points+=state.missions[j]?-r:r;state.missions[j]=!state.missions[j];persist()}
+function addTask(){let e=document.getElementById('taskInput'),t=e.value.trim();if(!t)return;state.tasks.push({text:t,done:false});e.value='';persist()}
+function toggleTask(i){state.tasks[i].done=!state.tasks[i].done;persist()}
+function saveReflection(){state.reflection=document.getElementById('reflection').value;persist();alert('Reflexion lokal gespeichert.')}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){let p=Math.min(100,Math.round(state.steps/state.goal*100));document.getElementById('stepsDisplay').textContent=state.steps.toLocaleString('de-DE');document.getElementById('goalDisplay').textContent=state.goal.toLocaleString('de-DE');document.getElementById('percent').textContent=p+'%';document.getElementById('stepBar').style.width=p+'%';document.getElementById('remaining').textContent=Math.max(0,state.goal-state.steps).toLocaleString('de-DE')+' Schritte verbleibend';document.getElementById('points').textContent=state.points;document.getElementById('missionsCount').textContent=state.missions.filter(Boolean).length+'/3';document.getElementById('level').textContent=1+Math.floor(state.points/500);state.missions.forEach((v,i)=>{let e=document.getElementById('m'+(i+1));e.checked=v;e.parentElement.classList.toggle('done',v)});document.getElementById('tasks').innerHTML=state.tasks.map((t,i)=>'<div class="mission"><input type="checkbox" '+(t.done?'checked':'')+' onchange="toggleTask('+i+')"><label>'+esc(t.text)+'</label></div>').join('');document.getElementById('reflection').value=state.reflection||''}
+render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
