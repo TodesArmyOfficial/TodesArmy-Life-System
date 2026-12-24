@@ -1,5 +1,5 @@
 {
-  "version": "1.1.1",
+  "version": "1.5",
   "storeUrl": "https://payhip.com/TodesArmy",
   "priceSource": "payhip_checkout",
   "products": {
@@ -19,5 +19,29 @@
     "discountPercent": null,
     "code": ""
   },
-  "note": "Aktionsbanner erst aktivieren, wenn Rabatt/Gutscheincode in Payhip eingerichtet und getestet wurde. Diese Konfigurationsdatei steuert nur die Anzeige in der App, nicht die Payhip-Preise."
+  "note": "Aktionsbanner erst aktivieren, wenn Rabatt/Gutscheincode in Payhip eingerichtet und getestet wurde. Diese Konfigurationsdatei steuert nur die Anzeige in der App, nicht die Payhip-Preise.",
+  "premium": {
+    "currency": "EUR",
+    "plans": {
+      "monthly": {
+        "name": "TODESARMY Premium monatlich",
+        "price": 4.99,
+        "billing": "monthly",
+        "checkoutUrl": ""
+      },
+      "annual": {
+        "name": "TODESARMY Premium jährlich",
+        "price": 39.99,
+        "billing": "annual",
+        "checkoutUrl": ""
+      },
+      "lifetime": {
+        "name": "TODESARMY Premium Lifetime",
+        "price": 79.99,
+        "billing": "one_time",
+        "checkoutUrl": ""
+      }
+    },
+    "activation": "pending_checkout_and_server_verification"
+  }
 }
