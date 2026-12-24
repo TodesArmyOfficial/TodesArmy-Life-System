@@ -1,0 +1,23 @@
+{
+  "version": "1.1",
+  "storeUrl": "https://payhip.com/TodesArmy",
+  "priceSource": "payhip_checkout",
+  "products": {
+    "discipline": {
+      "name": "30 Tage Disziplin",
+      "priceLabel": "Preis im Payhip-Checkout"
+    },
+    "focus": {
+      "name": "30 Tage Fokus",
+      "priceLabel": "Preis im Payhip-Checkout"
+    }
+  },
+  "campaign": {
+    "enabled": false,
+    "title": "",
+    "description": "",
+    "discountPercent": null,
+    "code": ""
+  },
+  "note": "Aktionsbanner erst aktivieren, wenn Rabatt/Gutscheincode in Payhip eingerichtet und getestet wurde. Diese Konfigurationsdatei steuert nur die Anzeige in der App, nicht die Payhip-Preise."
+}
