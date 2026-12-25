@@ -1,5 +1,5 @@
 {
-  "version": "1.6",
+  "version": "1.6.1",
   "storeUrl": "https://payhip.com/TodesArmy",
   "priceSource": "payhip_checkout",
   "products": {
@@ -33,7 +33,7 @@
         "name": "TODESARMY Premium jährlich",
         "price": 100,
         "billing": "annual",
-        "checkoutUrl": ""
+        "checkoutUrl": "https://payhip.com/order?link=fruWN&pricing_plan=2VGJle6kzD"
       }
     },
     "activation": "pending_server_verification"
