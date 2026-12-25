@@ -1,5 +1,5 @@
 {
-  "version": "1.5",
+  "version": "1.6",
   "storeUrl": "https://payhip.com/TodesArmy",
   "priceSource": "payhip_checkout",
   "products": {
@@ -25,23 +25,17 @@
     "plans": {
       "monthly": {
         "name": "TODESARMY Premium monatlich",
-        "price": 4.99,
+        "price": 10,
         "billing": "monthly",
-        "checkoutUrl": ""
+        "checkoutUrl": "https://payhip.com/order?link=ExZic&pricing_plan=O3BeN4jbG5"
       },
       "annual": {
         "name": "TODESARMY Premium jährlich",
-        "price": 39.99,
+        "price": 100,
         "billing": "annual",
-        "checkoutUrl": ""
-      },
-      "lifetime": {
-        "name": "TODESARMY Premium Lifetime",
-        "price": 79.99,
-        "billing": "one_time",
         "checkoutUrl": ""
       }
     },
-    "activation": "pending_checkout_and_server_verification"
+    "activation": "pending_server_verification"
   }
 }
